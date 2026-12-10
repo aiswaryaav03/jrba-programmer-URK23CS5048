@@ -40,3 +40,14 @@ def merge_sort(items, key=None):
     result.extend(right[j:])
 
     return result
+def find_duplicates(ids):
+    seen = set()
+    duplicates = set()
+
+    for item in ids:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+
+    return list(duplicates)
