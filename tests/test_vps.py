@@ -15,3 +15,8 @@ def test_parse_amount():
     assert billing.parse_amount("Rs 1,250") == 1250
     assert billing.parse_amount(" 980 ") == 980
     assert billing.parse_amount("Rs 5,000") == 5000
+def test_discount_percent():
+    assert billing.discount_percent(4999) == 0
+    assert billing.discount_percent(5000) == 5
+    assert billing.discount_percent(19999) == 5
+    assert billing.discount_percent(20000) == 10
