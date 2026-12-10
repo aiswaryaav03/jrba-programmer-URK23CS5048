@@ -20,3 +20,10 @@ def test_discount_percent():
     assert billing.discount_percent(5000) == 5
     assert billing.discount_percent(19999) == 5
     assert billing.discount_percent(20000) == 10
+def test_add_line_creates_separate_lists():
+    first = billing.add_line("Parcel A", 100)
+    second = billing.add_line("Parcel B", 200)
+
+    assert len(first) == 1
+    assert len(second) == 1
+    assert second[0]["description"] == "Parcel B"
