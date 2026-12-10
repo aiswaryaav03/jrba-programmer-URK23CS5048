@@ -51,3 +51,12 @@ def find_duplicates(ids):
             seen.add(item)
 
     return list(duplicates)
+def top_k_heaviest(parcels, k):
+    if k <= 0:
+        return []
+
+    return sorted(
+        parcels,
+        key=lambda parcel: parcel["weight"],
+        reverse=True
+    )[:k]
