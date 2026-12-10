@@ -1,5 +1,4 @@
 import pytest
-
 import algorithms
 import billing
 import models
@@ -50,3 +49,67 @@ def test_invoice_total_with_one_line():
     assert result["discount"] == 0
     assert result["gst"] == 720
     assert result["total"] == 4720
+def test_binary_search_finds_item():
+    assert algorithms.binary_search([3, 8, 15, 21], 15) == 2
+
+
+def test_standard_parcel_charge():
+    p = models.make_parcel(
+        "VPS1001", "Sri Ganesh Stores", "Madurai", 2.5, "standard"
+    )
+    assert p.charge() == 100
+
+
+def test_round_up_kg_rounds_up():
+    assert billing.round_up_kg(2.3) == 3
+
+
+def test_summary_command(capsys):
+    assert vps.main(["summary", "data/bookings.csv"]) == 0
+    assert "Valid bookings: 11" in capsys.readouterr().out
+def test_invalid_service_raises_error():
+    with pytest.raises(ValueError):
+        models.make_parcel(
+            "VPS1002", "ABC Stores", "Madurai", 2, "overnight"
+        )
+
+
+def test_duplicate_parcel_id_raises_error():
+    hub = models.Hub("Main Hub")
+    parcel = models.make_parcel(
+        "VPS1003", "ABC Stores", "Madurai", 2, "standard"
+    )
+
+    hub.add(parcel)
+
+    with pytest.raises(ValueError):
+        hub.add(parcel)
+
+
+def test_invalid_status_transition_raises_error():
+    parcel = models.make_parcel(
+        "VPS1004", "ABC Stores", "Chennai", 2, "standard"
+    )
+
+    parcel.advance()
+    parcel.advance()
+    parcel.advance()
+
+    with pytest.raises(models.InvalidStatusError):
+        parcel.advance()
+
+
+def test_hub_count_by_status():
+    hub = models.Hub("Main Hub")
+
+    parcel1 = models.make_parcel(
+        "VPS1005", "ABC Stores", "Madurai", 2, "standard"
+    )
+    parcel2 = models.make_parcel(
+        "VPS1006", "XYZ Stores", "Chennai", 3, "express"
+    )
+
+    hub.add(parcel1)
+    hub.add(parcel2)
+
+    assert hub.count_by_status() == {"BOOKED": 2}
