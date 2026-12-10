@@ -27,3 +27,26 @@ def test_add_line_creates_separate_lists():
     assert len(first) == 1
     assert len(second) == 1
     assert second[0]["description"] == "Parcel B"
+def test_invoice_total_includes_first_line():
+    lines = [
+        {"description": "Parcel A", "amount": 3000},
+        {"description": "Parcel B", "amount": 2500}
+    ]
+
+    result = billing.invoice_total(lines)
+
+    assert result["subtotal"] == 5500
+    assert result["discount"] == 275
+    assert result["gst"] == 940
+    assert result["total"] == 6165
+
+
+def test_invoice_total_with_one_line():
+    lines = [{"description": "Parcel A", "amount": 4000}]
+
+    result = billing.invoice_total(lines)
+
+    assert result["subtotal"] == 4000
+    assert result["discount"] == 0
+    assert result["gst"] == 720
+    assert result["total"] == 4720
