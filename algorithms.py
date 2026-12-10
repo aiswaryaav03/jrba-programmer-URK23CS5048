@@ -60,3 +60,15 @@ def top_k_heaviest(parcels, k):
         key=lambda parcel: parcel["weight"],
         reverse=True
     )[:k]
+def build_graph(rows):
+    graph = {}
+
+    for row in rows:
+        start = row["from"]
+        end = row["to"]
+        distance = float(row["distance"])
+
+        graph.setdefault(start, []).append((end, distance))
+        graph.setdefault(end, []).append((start, distance))
+
+    return graph

@@ -1,9 +1,7 @@
-from algorithms import binary_search, merge_sort, find_duplicates, top_k_heaviest
-parcels = [
-    {"id": 101, "weight": 5},
-    {"id": 102, "weight": 12},
-    {"id": 103, "weight": 8},
-    {"id": 104, "weight": 3}
+from algorithms import binary_search, merge_sort, find_duplicates, top_k_heaviest, build_graph
+roads = [
+    {"from": "A", "to": "B", "distance": "10"},
+    {"from": "B", "to": "C", "distance": "20"}
 ]
 
-print(top_k_heaviest(parcels, 2))
+print(build_graph(roads))
